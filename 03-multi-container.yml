@@ -11,7 +11,7 @@ spec:
       mountPath: /usr/share/nginx/html
   - name: writer
     image: busybox:1.37
-    command: ["sh", "-c", "while true; do date > /html/index.html; sleep 5; done"]
+    command: ["sh", "-c", "while true; do date >> /html/index.html; sleep 5; done"]
     volumeMounts:
     - name: html
       mountPath: /html
