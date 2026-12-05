@@ -1,19 +1,18 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: report-failure
+  name: report
 spec:
   schedule: "*/1 * * * *"
   concurrencyPolicy: Forbid
-  successfulJobsHistoryLimit: 2
+  successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 1
   jobTemplate:
     spec:
-      backoffLimit: 2
       template:
         spec:
           restartPolicy: OnFailure
           containers:
-          - name: failure-test
+          - name: report
             image: busybox:1.37
-            command: ["sh", "-c", "echo Simulating failure; exit 1"]
+            command: ["sh", "-c", "date; echo daily orders report"]
