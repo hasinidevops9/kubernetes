@@ -7,5 +7,5 @@ variable "k8s_version" {
 }
 
 variable "node_instance_types" {
-  default = ["t3.large", "t3a.large"]
+  default = ["m7i-flex.large"]
 }
